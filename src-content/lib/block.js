@@ -160,6 +160,16 @@ export default class Block {
     }
   }
 
+  getContextBefore (count = 10) {
+    const start = Math.max(0, this.index - count)
+    return this.words.slice(start, this.index).map(w => w.val).join(' ')
+  }
+
+  getContextAfter (count = 10) {
+    const end = Math.min(this.words.length, this.index + count + 1)
+    return this.words.slice(this.index + 1, end).map(w => w.val).join(' ')
+  }
+
   get time () {
     return this.getTime(this.words[this.index])
   }

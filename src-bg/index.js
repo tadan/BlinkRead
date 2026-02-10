@@ -1,19 +1,23 @@
-/* global browser */
+/* global browser chrome */
+
+// Use native browser API (Firefox) or chrome API
 if (typeof browser === 'undefined') {
-  // Chrome does not support the browser namespace yet.
-  globalThis.browser = chrome /* eslint-disable-line no-undef */
+  globalThis.browser = chrome
 }
 
 try {
   browser.action.onClicked.addListener(async (tab) => {
-    await browser.scripting.executeScript({
-      target: { tabId: tab.id, allFrames: true },
-      files: ['/dist-content/index.js'],
-    })
-    const response = await browser.tabs.sendMessage(tab.id, {
-      functiontoInvoke: 'stutterFullPage'
-    })
-    console.log(response)
+    try {
+      await browser.scripting.executeScript({
+        target: { tabId: tab.id, allFrames: true },
+        files: ['dist-content/index.js']
+      })
+      await browser.tabs.sendMessage(tab.id, {
+        functiontoInvoke: 'stutterFullPage'
+      })
+    } catch (err) {
+      console.error('[STUTTER]', err)
+    }
   })
 
   browser.runtime.onMessage.addListener(function (request, sender, sendResponse) {
@@ -31,24 +35,23 @@ try {
   })
 
   browser.contextMenus.onClicked.addListener(async (info, tab) => {
-    const { menuItemId } = info
-
-    if (menuItemId === 'stutterSelection') {
-      await browser.scripting.executeScript({
-        target: { tabId: tab.id, allFrames: true },
-        files: ['/dist-content/index.js'],
-      })
-      const response = await browser.tabs.sendMessage(tab.id, {
-        functiontoInvoke: 'stutterSelectedText',
-        selectedText: info.selectionText
-      })
-      console.log(response)
+    if (info.menuItemId === 'stutterSelection') {
+      try {
+        await browser.scripting.executeScript({
+          target: { tabId: tab.id, allFrames: true },
+          files: ['dist-content/index.js']
+        })
+        await browser.tabs.sendMessage(tab.id, {
+          functiontoInvoke: 'stutterSelectedText',
+          selectedText: info.selectionText
+        })
+      } catch (err) {
+        console.error('[STUTTER]', err)
+      }
     }
   })
 
-  browser.commands.onCommand.addListener((command) => {
-    console.log(`Command: ${command}`)
-  })
+  browser.commands.onCommand.addListener((command) => {})
 } catch (e) {
-  console.warn(e)
+  console.error('[STUTTER]', e)
 }

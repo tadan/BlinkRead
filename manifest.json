@@ -1,9 +1,9 @@
 {
   "author": "James Tomasino",
   "manifest_version": 3,
-  "name": "stutter",
+  "name": "Stutter Enhanced",
   "short_name": "stutter",
-  "description": "RSVP for browsers",
+  "description": "RSVP for browsers - Enhanced UI",
   "version": "2.2.2",
   "homepage_url": "https://github.com/jamestomasino/stutter",
   "offline_enabled": true,
@@ -25,7 +25,7 @@
     }
   },
   "action": {
-    "default_title": "stutter"
+    "default_title": "Stutter Enhanced"
   },
   "background": {
     "service_worker": "dist-bg/index.js",
@@ -33,7 +33,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "{8cc45662-d58a-4a06-bf7b-4fcdf1d54b8d}"
+      "id": "{8cc45662-d58a-4a06-bf7b-4fcdf1d54b8e}"
     }
   },
   "permissions": [
@@ -45,6 +45,6 @@
   "options_page": "dist-options/index.html",
   "options_ui": {
     "page": "dist-options/index.html",
-    "open_in_tab":true
+    "open_in_tab": true
   }
 }

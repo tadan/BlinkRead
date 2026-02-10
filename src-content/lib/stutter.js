@@ -151,7 +151,9 @@ export default class Stutter {
       if (this.nextWord && !this.nextWord.val.match(/[\n\r\s]+/)) {
         n = this.nextWord
       }
-      this.ui.show(this.currentWord, n)
+      const contextBefore = this.block.getContextBefore(10)
+      const contextAfter = this.block.getContextAfter(10)
+      this.ui.show(this.currentWord, n, contextBefore, contextAfter)
       this.ui.progress = parseInt(this.block.progress * 100, 10)
     }
   }

@@ -3,6 +3,7 @@ const browser = require('webextension-polyfill')
 
 const defaults = {
   wpm: 400,
+  fontSize: 60,
   slowStartCount: 5,
   sentenceDelay: 2.5,
   otherPuncDelay: 1.5,
@@ -15,6 +16,7 @@ const defaults = {
   skipCount: 10,
   bgBlur: false,
   showFlankers: false,
+  showContext: true,
   keybindPauseModifier: 'Alt',
   keybindPauseKey: 'p',
   keybindRestartModifier: 'Alt',
@@ -27,6 +29,10 @@ const defaults = {
   keybindSpeedUpKey: 'ArrowUp',
   keybindSpeedDownModifier: 'Alt',
   keybindSpeedDownKey: 'ArrowDown',
+  keybindFontUpModifier: 'Alt',
+  keybindFontUpKey: ']',
+  keybindFontDownModifier: 'Alt',
+  keybindFontDownKey: '[',
   keybindCloseModifier: '',
   keybindCloseKey: 'Escape'
 }
@@ -139,6 +145,9 @@ export default class StutterOptions extends EventEmitter {
       case 'wpm':
         val = this.numericContain(100, 1800, val)
         break
+      case 'fontSize':
+        val = this.numericContain(20, 120, val)
+        break
       case 'sentenceDelay':
       case 'otherPuncDelay':
       case 'shortWordDelay':
@@ -159,6 +168,9 @@ export default class StutterOptions extends EventEmitter {
         val = !!val
         break
       case 'showFlankers':
+        val = !!val
+        break
+      case 'showContext':
         val = !!val
         break
     }
